@@ -1,0 +1,89 @@
+{
+  "resource": {
+    "google_compute_network": {
+      "my_vpc": {
+        "cidr_block": "10.0.0.0/16",
+        "enable_dns_hostnames": true,
+        "tags": {
+          "Name": "my-vpc"
+        }
+      }
+    },
+    "google_compute_subnetwork": {
+      "my_subnet": {
+        "vpc_id": "my_vpc",
+        "ip_cidr_range": "10.0.1.0/24",
+        "region": "us-central1",
+        "tags": {
+          "Name": "my-subnet"
+        }
+      }
+    },
+    "google_compute_firewall": {
+      "my_sg": {
+        "name": "my-sg",
+        "description": "Allow HTTP and SSH",
+        "vpc_id": "my_vpc",
+        "allow": [
+          {
+            "protocol": "tcp",
+            "ports": [
+              "22-22"
+            ],
+            "source_ranges": [
+              "0.0.0.0/0"
+            ]
+          },
+          {
+            "protocol": "tcp",
+            "ports": [
+              "80-80"
+            ],
+            "source_ranges": [
+              "0.0.0.0/0"
+            ]
+          }
+        ],
+        "egress": [
+          {
+            "from_port": 0,
+            "to_port": 0,
+            "protocol": "all",
+            "cidr_blocks": [
+              "0.0.0.0/0"
+            ]
+          }
+        ],
+        "tags": {
+          "Name": "my-sg"
+        }
+      }
+    },
+    "google_compute_route": {
+      "my_route": {
+        "route_table_id": "my_route_table",
+        "destination_cidr_block": "0.0.0.0/0",
+        "next_hop_gateway": "igw-12345678"
+      }
+    },
+    "google_compute_instance": {
+      "my_instance": {
+        "boot_disk": {
+          "initialize_params": {
+            "image": "ami-12345678"
+          }
+        },
+        "machine_type": "e2-micro",
+        "associate_public_ip_address": true,
+        "subnet_id": "my_subnet",
+        "tags": {
+          "Name": "my-instance"
+        },
+        "root_block_device": {
+          "volume_size": 20,
+          "volume_type": "pd-standard"
+        }
+      }
+    }
+  }
+}
